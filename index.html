@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verizo-fails.com – Customer Stories & Complaints</title>
+    <meta name="description" content="Share and read customer stories about unexpected charges, poor support, and billing issues with Verizon Wireless.">
+    <!-- Open Graph / Instagram / Facebook -->
+    <meta property="og:title" content="Verizo-fails.com – Customer Stories & Billing Issues">
+    <meta property="og:description" content="Documenting widespread customer experiences with unexpected charges, poor support, and billing problems. Share your story.">
+    <meta property="og:image" content="og-image.jpg">
+    <meta property="og:url" content="https://verizo-fails.com">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Verizo-fails.com">
+    <meta name="twitter:description" content="Customer stories of billing issues and poor support.">
+    <meta name="twitter:image" content="og-image.jpg">
+    <style>
+        :root {
+            --verizon-red: #ee0000;
+            --verizon-dark: #cc0000;
+            --bg: #1a0000;
+            --card: #2a0000;
+            --text: #ffffff;
+            --accent: #ee0000;
+            --accent2: #ff3333;
+            --muted: #ffcccc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #ee0000 0%, #990000 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid #fff;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            text-transform: lowercase;
+        }
+        header h1 .verizo {
+            font-size: 2.2em; /* much larger */
+            display: inline-block;
+        }
+        header h1 .fails {
+            font-size: 1em;
+        }
+        header h1 span { 
+            color: #fff; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+        header p { font-size: 1.2rem; color: #fff; max-width: 700px; margin: 0 auto; }
+        nav {
+            background: #ee0000;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1.2rem;
+            font-weight: 600;
+        }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+        section { margin-bottom: 3rem; }
+        h2 { font-size: 2rem; margin-bottom: 1rem; color: #fff; border-left: 4px solid #fff; padding-left: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #ee0000;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); border-color: #fff; }
+        .card h3 { color: #fff; margin-bottom: 0.5rem; }
+        .card p { color: #fff; font-size: 0.95rem; }
+        .quote { font-style: italic; color: #ffcccc; border-left: 3px solid #fff; padding-left: 1rem; margin: 1rem 0; }
+        .disclaimer {
+            background: #330000;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #ffcccc;
+            border: 1px solid #ee0000;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #ee0000;
+            color: #fff;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+        .form-section {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 2px solid #ee0000;
+        }
+        .form-section label {
+            display: block;
+            margin: 0.8rem 0 0.3rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        .form-section input,
+        .form-section textarea,
+        .form-section select {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 6px;
+            border: 2px solid #ee0000;
+            background: #1a0000;
+            color: #fff;
+            font-family: inherit;
+        }
+        .form-section textarea { min-height: 180px; resize: vertical; }
+        .service-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.5rem 0 1rem;
+        }
+        .service-buttons label {
+            margin: 0;
+            display: inline-block;
+        }
+        .service-buttons input[type="radio"] { display: none; }
+        .service-buttons span {
+            display: inline-block;
+            background: #330000;
+            color: #fff;
+            padding: 0.7rem 1.2rem;
+            border-radius: 6px;
+            border: 2px solid #ee0000;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .service-buttons input[type="radio"]:checked + span {
+            background: #ee0000;
+            border-color: #fff;
+        }
+        .service-buttons span:hover { background: #cc0000; }
+        .form-section button[type="submit"] {
+            background: #ee0000;
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 0.9rem 1.8rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .form-section button[type="submit"]:hover { background: #cc0000; }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+        .setup-note {
+            background: #330000;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #ffcccc;
+            border: 1px solid #ee0000;
+        }
+        a { color: #fff; }
+        a:hover { color: #ffcccc; }
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            nav a { display: block; margin: 0.5rem 0; }
+            .service-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span class="verizo">Verizo</span>-<span class="fails">fails</span>.com</h1>
+        <p>Documenting widespread customer experiences with unexpected charges, poor support, and billing issues at Verizon Wireless.</p>
+    </header>
+    <nav>
+        <a href="#stories">Stories</a>
+        <a href="#issues">Common Issues</a>
+        <a href="#sources">Sources</a>
+        <a href="#share">Share Your Story</a>
+        <a href="#comments">Comments</a>
+    </nav>
+    <div class="container">
+        <section id="intro">
+            <h2>Why This Site Exists</h2>
+            <p>Thousands of customers report similar frustrations with Verizon: bills that suddenly increase, customer service that gives conflicting information, charges that appear without clear explanation, and difficulty resolving problems. This page collects publicly reported experiences so others can make informed decisions.</p>
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> This is an independent consumer information site based on publicly available reviews and complaints. It is not affiliated with Verizon. Statements reflect customer-reported experiences and opinions. Always verify claims with official sources and consider consulting legal or financial advisors for personal situations. Verizon is a registered trademark of Verizon Communications Inc.
+            </div>
+        </section>
+
+        <section id="stories">
+            <h2>Customer Experiences</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Unauthorized Charges & Device Payouts</h3>
+                    <p class="quote">"They said they would put my device payout on hold until I received my buyout money from ATT, they lied!!! $918 taken out of my account without authorization!!!"</p>
+                    <p>Multiple reports of unexpected large withdrawals after promises from representatives.</p>
+                </div>
+                <div class="card">
+                    <h3>Billing for Full Cycles After Cancellation</h3>
+                    <p class="quote">"I disconnected TWO days into a billing cycle and was billed for a complete 30-day billing cycle 'per their policy'. This is a huge rip off costing me about a $150 for no reason."</p>
+                    <p>Customers report being charged for entire periods after early termination or cancellation.</p>
+                </div>
+                <div class="card">
+                    <h3>Conflicting Information & Disconnections</h3>
+                    <p class="quote">"Our account is showing as overdue and our services were disconnected, yet we have been given completely conflicting information. Customer Service has told us that we do not owe a balance, while the Finance/Billing department insists that we do..."</p>
+                    <p>Repeated reports of departments giving opposite answers about balances.</p>
+                </div>
+                <div class="card">
+                    <h3>Promotions That Never Materialize</h3>
+                    <p class="quote">"They made me pay off and send back my old phone saying I had a promotion and I would get my phone for no fees. Now I am being charged $31 a month for 36 months."</p>
+                    <p>Sales promises in-store or on phone that do not match the final bill.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="issues">
+            <h2>Frequently Reported Issues</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Poor Customer Service</h3>
+                    <p>Long hold times, AI chatbots that fail to resolve issues, transfers between departments, and representatives who cannot access notes from previous calls.</p>
+                </div>
+                <div class="card">
+                    <h3>Hidden or Unexpected Fees</h3>
+                    <p>Administrative charges, regulatory fees that increase, loyalty credits that disappear, and third-party charges that are hard to remove.</p>
+                </div>
+                <div class="card">
+                    <h3>Billing Errors After Cancellation</h3>
+                    <p>Continued charges for closed lines, equipment that was returned but still billed, and final bills that quote different amounts.</p>
+                </div>
+                <div class="card">
+                    <h3>Difficulty Leaving</h3>
+                    <p>Unlocking phones takes excessive time, payoffs are delayed, and early termination or remaining balances create barriers to switching.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sources">
+            <h2>Public Sources</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: 0.8rem 0;"><a href="https://www.trustpilot.com/review/www.verizonwireless.com" target="_blank">Trustpilot – Verizon Wireless reviews (rated Bad based on thousands of reviews)</a></li>
+                <li style="margin: 0.8rem 0;"><a href="https://www.bbb.org/us/nj/basking-ridge/profile/cell-phone-supplies/verizon-wireless-0221-1001468" target="_blank">BBB – Verizon Wireless complaints</a></li>
+                <li style="margin: 0.8rem 0;"><a href="https://www.consumeraffairs.com/cell_phones/verizon_wireless.html" target="_blank">ConsumerAffairs – First-hand experiences</a></li>
+            </ul>
+            <p style="margin-top: 1rem; color: #ffcccc;">Ratings and complaint volumes fluctuate. Check the latest figures directly on those sites.</p>
+        </section>
+
+        <section id="share" class="form-section">
+            <h2>Share Your Story</h2>
+            <p>Take a minute to share the losses, hassles, and bad trip reports from dealing with the cell phone giant.</p>
+            <form id="story-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <label for="title">Title (optional – defaults to date if blank)</label>
+                <input type="text" id="title" name="title" placeholder="Short title for your story">
+
+                <label for="date">Date of incident / billing issue</label>
+                <input type="date" id="date" name="date" required>
+
+                <label>Service</label>
+                <div class="service-buttons">
+                    <label><input type="radio" name="service" value="WIRELESS (postpaid)" required><span>WIRELESS (postpaid)</span></label>
+                    <label><input type="radio" name="service" value="WIRELESS (prepaid)"><span>WIRELESS (prepaid)</span></label>
+                    <label><input type="radio" name="service" value="5G HOME WIFI"><span>5G HOME WIFI</span></label>
+                    <label><input type="radio" name="service" value="FIOS"><span>FIOS</span></label>
+                </div>
+
+                <label for="location">Location / State (optional)</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Washington or Seattle, WA">
+
+                <label for="amount">Amount disputed ($) (optional)</label>
+                <input type="number" id="amount" name="amount" min="0" step="0.01" placeholder="0.00">
+
+                <label for="story">Main details (no character limit)</label>
+                <textarea id="story" name="story" required placeholder="Describe what happened in as much detail as you want..."></textarea>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="anonymous" value="yes" checked>
+                    Publish this anonymously
+                </label>
+
+                <label for="name">Name (optional – ignored if anonymous)</label>
+                <input type="text" id="name" name="name" placeholder="Your name">
+
+                <label for="email">Email (optional, for follow-up)</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
+
+                <button type="submit">Submit Story</button>
+            </form>
+            <div class="setup-note">
+                <strong>Setup required:</strong> Create a free account at <a href="https://formspree.io" target="_blank">formspree.io</a>, create a new form, and replace <code>YOUR_FORM_ID</code> in the form action above with your actual form ID. Submissions will be emailed to you (or connect the form to a Google Sheet for easier review). Free tier: 50 submissions/month.
+            </div>
+        </section>
+
+        <section id="comments">
+            <h2>Comments & Discussion</h2>
+            <p>Comment on existing stories or add your own short experience. (Requires one-time Disqus setup.)</p>
+            <div id="disqus_thread"></div>
+            <script>
+                (function() {
+                    var d = document, s = d.createElement('script');
+                    s.src = 'https://YOUR_DISQUS_SHORTNAME.disqus.com/embed.js';
+                    s.setAttribute('data-timestamp', +new Date());
+                    (d.head || d.body).appendChild(s);
+                })();
+            </script>
+            <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+            <div class="setup-note">
+                <strong>Setup required:</strong> Go to <a href="https://disqus.com" target="_blank">disqus.com</a>, create a free site/forum for Verizo-fails.com, get your shortname, and replace <code>YOUR_DISQUS_SHORTNAME</code> in the script above. Then comments will work on the live site.
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>Verizo-fails.com – Independent consumer commentary site. Not affiliated with Verizon Communications Inc. All trademarks are property of their respective owners.</p>
+        <p style="margin-top: 0.5rem;">Created as a static HTML page. Host on any web server or static host (Netlify, GitHub Pages, etc.). Upload og-image.jpg alongside index.html for social previews.</p>
+    </footer>
+    <script>
+        document.getElementById('story-form').addEventListener('submit', function(e) {
+            const titleInput = document.getElementById('title');
+            const dateInput = document.getElementById('date');
+            if (!titleInput.value.trim() && dateInput.value) {
+                titleInput.value = dateInput.value;
+            }
+        });
+    </script>
+</body>
+</html>
